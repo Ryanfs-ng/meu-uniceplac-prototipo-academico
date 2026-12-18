@@ -1,0 +1,3 @@
+{ "name": "Meu UNICEPLAC - Protótipo Acadêmico", "short_name": "Protótipo", "start_url": ".", "display": "standalone",
+  "background_color": "#101511", "theme_color": "#101511",
+  "icons": [{ "src": "img/icon.png", "sizes": "512x512", "type": "image/png" }] }

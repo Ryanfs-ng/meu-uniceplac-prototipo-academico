@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Protótipo Acadêmico">
+<meta name="theme-color" content="#101511">
+<title>Meu UNICEPLAC - Protótipo Acadêmico</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_forward,attach_money,badge,book,calendar_month,check,chevron_right,domain,drafts,error,favorite,forum,info,list_alt,lock_open,mail,more_horiz,notifications,person,power_settings_new,school,search,settings,share,widgets&display=block">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+:root { --bg:#101511; --area:#2a312c; --txt:#dfe4de; --ac:#9dd6b8; --line:#3c443e; }
+body { background: var(--bg); color: var(--txt); font-family: Nunito, ui-rounded, system-ui, sans-serif; }
+button, input { font: inherit; color: inherit; background: none; border: 0; }
+button { cursor: pointer; }
+.i { font-family: 'Material Symbols Outlined'; font-size: 24px; line-height: 1; white-space: nowrap; overflow: hidden; width: 1em; flex: none; font-weight: 400; }
+.fill { font-variation-settings: 'FILL' 1; }
+
+#app { position: fixed; inset: 0; max-width: 430px; margin: auto; display: flex; flex-direction: column; overflow: hidden; }
+header { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; padding: calc(env(safe-area-inset-top) + 12px) 16px 12px; text-align: center; }
+header img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+header p { font-size: 17px; } header p b { font-weight: 500; color: var(--ac); }
+header small { display: block; font-size: 10px; color: #8d948e; }
+main { flex: 1; overflow: hidden auto; display: flex; flex-direction: column; }
+section { display: none; flex: 1 0 auto; flex-direction: column; }
+section.on { display: flex; }
+h1 { font-size: 16px; font-weight: 600; }
+.title { text-align: center; padding: 14px 0 16px; border-bottom: 1px solid var(--line); }
+.area { flex: 1; background: var(--area); padding: 12px 8px 16px; }
+
+.banner { display: block; margin: 0 24px 0 8px; padding: 2px; border: 1px solid var(--line); border-radius: 10px; }
+.banner img { display: block; width: 100%; border-radius: 8px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 28px 6px 0; }
+#home h1 { padding: 17px 8px 12px; font-weight: 500; }
+.filters { display: flex; gap: 10px; overflow-x: auto; margin-bottom: 9px; scrollbar-width: none; }
+.filters button { flex: none; height: 41px; border: 1px solid var(--line); border-radius: 21px; padding: 0 16px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.filters .search { width: 47px; height: 47px; margin-top: -3px; padding: 0; justify-content: center; border: 0; background: var(--bg); color: var(--ac); }
+.filters button[data-f].on { background: #354b3f; border-color: #354b3f; }
+.filters button[data-f].on::before { content: 'check'; font-family: 'Material Symbols Outlined'; font-size: 18px; width: 18px; overflow: hidden; }
+#q { display: none; width: 100%; background: var(--bg); border-radius: 20px; padding: 9px 16px; margin-bottom: 9px; outline: 0; }
+article { background: var(--bg); border-radius: 8px; padding: 0 8px 12px; margin-bottom: 10px; }
+.cover { margin: 0 -8px; height: 180px; border-radius: 8px 8px 0 0; display: grid; place-items: center; color: #fff; font-size: 24px; }
+.actions { display: flex; gap: 16px; padding: 4px 2px; }
+article time { display: block; text-align: right; color: var(--ac); font-size: 13px; }
+article h2 { font-size: 15px; font-weight: 500; margin: 6px 0; }
+article p { font-size: 14px; line-height: 1.4; }
+.liked { color: #ff8a8a; font-variation-settings: 'FILL' 1; }
+.empty { flex: 1; display: grid; place-content: center; text-align: center; color: #8d948e; padding: 24px; }
+
+.card { margin: 1px 4px 0; border: 1px solid #454d47; border-radius: 14px; background: #0a0f0b; position: relative; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 19px 56px 0 62px; }
+.top > img { width: 60px; margin-bottom: 14px; }
+.photo { position: relative; padding: 8px 9px 12px; }
+.photo img { display: block; width: 83px; height: 101px; object-fit: cover; border-radius: 8px; }
+.photo::before, .photo::after { content: ''; position: absolute; width: 20px; height: 20px; border: 0 solid var(--ac); }
+.photo::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.photo::after { bottom: -3px; right: -2px; border-width: 0 1px 1px 0; }
+.data { padding: 24px 18px 0; min-height: 214px; font-size: 13px; line-height: 23px; }
+.data h2 { color: #6a9a82; font-size: 19px; font-weight: 600; margin-bottom: 9px; }
+.data b, .valid b { font-weight: 700; }
+.cut { position: relative; border-top: 1px dashed #8d948e; margin: 0 16px; }
+.cut::before, .cut::after { content: ''; position: absolute; top: -13px; width: 26px; height: 26px; border-radius: 50%; background: var(--area); border: 1px solid #454d47; }
+.cut::before { left: -29px; clip-path: inset(0 0 0 50%); } .cut::after { right: -29px; clip-path: inset(0 50% 0 0); }
+.valid { display: flex; justify-content: space-between; align-items: center; padding: 16px 16px 15px; font-size: 13px; line-height: 17px; }
+.valid button { display: block; margin: 16px 0 0 12px; text-decoration: underline; font-weight: 600; }
+.qr { width: 104px; height: 104px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 14px #ffffff55; }
+.qr img { width: 78px; }
+
+.spin { width: 28px; margin: auto; stroke: #0b7a50; stroke-width: 5; stroke-linecap: round; animation: spin 1s steps(12) infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+header[hidden] { display: none; }
+header[hidden] + main { padding-top: env(safe-area-inset-top); }
+#profile .title { margin: 0 16px; padding-top: 24px; font-weight: 500; font-size: 17px; }
+.user { display: flex; align-items: center; gap: 12px; padding: 16px 8px 0; }
+.user img { width: 79px; height: 79px; border-radius: 50%; object-fit: cover; }
+.user h2 { color: var(--ac); font-size: 15px; font-weight: 600; }
+.user p { font-size: 15px; font-weight: 600; }
+.user small { color: #8d948e; font-size: 12px; }
+.hint { text-align: center; font-size: 14.5px; margin: 38px 8px 22px; }
+.options { display: grid; gap: 26px; padding: 0 16px 24px; }
+.options button { display: flex; align-items: center; gap: 18px; height: 57px; padding: 0 18px; border: 1px solid #8d948e; border-radius: 6px; font-size: 14.5px; font-weight: 600; text-align: left; }
+.options .i:last-child { margin-left: auto; }
+
+nav { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); padding: 3px 0 calc(env(safe-area-inset-bottom) + 14px); }
+nav button { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12.5px; font-weight: 600; }
+nav .i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; }
+nav .on { color: var(--ac); } nav .on .i { background: #005137; color: #cfe9da; font-variation-settings: 'FILL' 1; }
+
+#shade { position: absolute; inset: 0; background: #000a; opacity: 0; pointer-events: none; transition: opacity .25s; }
+aside { position: absolute; top: 0; bottom: 0; right: 0; width: 77.5%; background: var(--bg); border-radius: 16px 0 0 16px; padding: env(safe-area-inset-top) 14px 0; transform: translateX(100%); visibility: hidden; transition: .25s; overflow-y: auto; }
+.open #shade { opacity: 1; pointer-events: auto; }
+.open aside { transform: none; visibility: visible; }
+aside > img { display: block; width: 68%; min-width: 200px; margin: 36px auto 0; }
+.head { display: flex; justify-content: space-between; align-items: center; margin: 37px 0 29px; }
+.head h1 { font-size: 20px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-bottom: 24px; }
+.grid button { height: 72px; border-radius: 8px; background: #181e19; box-shadow: 0 1px 4px #0006; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <img src="img/ryan.png" alt="Foto de Ryan">
+    <div><p><span id="greet">Olá</span>, <b>Ryan!</b></p><small>Meu UNICEPLAC · Protótipo acadêmico</small></div>
+    <span class="i" aria-hidden="true">more_horiz</span>
+  </header>
+
+  <main>
+    <section id="home" class="on">
+      <button class="banner" data-go="Calendário Acadêmico"><img src="img/banner.png" alt="Calendário Acadêmico, confira aqui"></button>
+      <hr>
+      <h1>Mensagens</h1>
+      <div class="area">
+        <div class="filters">
+          <button class="search" id="lupa" aria-label="Buscar"><span class="i">search</span></button>
+          <button data-f="all" class="on">Todas Mensagens</button>
+          <button data-f="read">Lidas</button>
+          <button data-f="unread">Não lidas</button>
+        </div>
+        <input id="q" type="search" placeholder="Buscar mensagens" aria-label="Buscar mensagens">
+        <article>
+          <div class="cover"><span class="i fill" role="img" aria-label="Sem conteúdo">error</span></div>
+          <div class="actions">
+            <button class="i read" aria-label="Marcar como lida">mail</button>
+            <button class="i like" aria-label="Curtir">favorite</button>
+            <button class="i share" aria-label="Compartilhar">share</button>
+          </div>
+          <time>19/09/2025</time>
+          <h2>Setembro Amarelo</h2>
+          <p>Setembro Amarelo<br>Saúde mental importa! Vamos juntos promover o autocuidado e o acolhimento.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="card">
+      <h1 class="title">Carteirinha</h1>
+      <div class="area">
+        <div class="card">
+          <div class="top">
+            <img src="img/logo.png" alt="Logo UNICEPLAC">
+            <div class="photo"><img src="img/ryan.png" alt="Foto de Ryan"></div>
+          </div>
+          <div class="data">
+            <h2>RYAN FERREIRA DA SILVA</h2>
+            <p><b>RA:</b> 0019512</p>
+            <p><b>CPF:</b> 046.479.921-01</p>
+            <p><b>Curso:</b> CURSO DE ENGENHARIA DE SOFTWARE</p>
+          </div>
+          <div class="cut"></div>
+          <div class="valid">
+            <div><b>Validade:</b><br><b>23/06/2027</b><button data-go="Validar autenticidade">Validar autenticidade</button></div>
+            <div class="qr"><img src="img/qr.png" alt="QR Code da carteirinha"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="load">
+      <div class="area empty">
+        <svg class="spin" viewBox="-25 -25 50 50" role="status" aria-label="Carregando"></svg>
+      </div>
+    </section>
+
+    <section id="profile">
+      <h1 class="title">Meu perfil</h1>
+      <div class="user">
+        <img src="img/ryan.png" alt="Foto de Ryan">
+        <div><h2>RYAN FERREIRA DA SILVA</h2><p>Aluno(a)</p><small>Meu UNICEPLAC · Protótipo acadêmico</small></div>
+      </div>
+      <p class="hint">Clique em uma das opções abaixo para acessar.</p>
+      <div class="options">
+        <button data-go="Alterar senha"><span class="i">lock_open</span>Alterar senha<span class="i">chevron_right</span></button>
+        <button data-go="Termos e Privacidade"><span class="i">list_alt</span>Termos e Privacidade<span class="i">chevron_right</span></button>
+        <button data-go="Minhas instituições"><span class="i">domain</span>Minhas instituições<span class="i">chevron_right</span></button>
+        <button data-go="Sobre o app"><span class="i">info</span>Sobre o app<span class="i">chevron_right</span></button>
+        <button data-go="Desconectar"><span class="i">power_settings_new</span>Desconectar<span class="i">chevron_right</span></button>
+      </div>
+    </section>
+
+    <section id="soon">
+      <h1 class="title"></h1>
+      <div class="area empty">Em breve</div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="on" data-tab="home"><span class="i">notifications</span>Notificações</button>
+    <button data-go="Mensagens"><span class="i">forum</span>Mensagens</button>
+    <button data-go="Acadêmico"><span class="i">school</span>Acadêmico</button>
+    <button id="more"><span class="i">widgets</span>Mais opções</button>
+  </nav>
+
+  <div id="shade"></div>
+  <aside aria-label="Mais opções">
+    <img src="img/ilustracao.png" alt="">
+    <div class="head"><h1>Mais opções</h1><button class="i" id="close" aria-label="Fechar">arrow_forward</button></div>
+    <div class="grid">
+      <button data-go="Financeiro"><span class="i">attach_money</span>Financeiro</button>
+      <button data-go="Biblioteca"><span class="i">book</span>Biblioteca</button>
+      <button data-tab="profile"><span class="i">person</span>Perfil</button>
+      <button id="shareApp"><span class="i">share</span>Compartilhar App</button>
+      <button data-tab="card"><span class="i">badge</span>Carteirinha</button>
+      <button data-go="Calendário"><span class="i">calendar_month</span>Calendário</button>
+      <button data-go="Preferências"><span class="i">settings</span>Preferências</button>
+    </div>
+  </aside>
+</div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const h = new Date().getHours();
+$('#greet').textContent = h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite';
+
+function show(id, title) {
+  $$('section').forEach(s => s.classList.toggle('on', s.id === id));
+  if (title) $('#soon h1').textContent = title;
+  // como no app original: na carteirinha nenhuma aba fica marcada
+  $$('nav button').forEach(b => b.classList.toggle('on', title ? b.dataset.go === title : b.dataset.tab === id));
+  $('#app').classList.remove('open');
+  $('header').hidden = id === 'profile';
+  $('main').scrollTop = 0;
+}
+$$('[data-tab]').forEach(b => b.onclick = () => show(b.dataset.tab));
+$$('[data-go]').forEach(b => b.onclick = () => show(['Mensagens', 'Acadêmico'].includes(b.dataset.go) ? 'load' : 'soon', b.dataset.go));
+$('#more').onclick = () => $('#app').classList.add('open');
+$('#close').onclick = $('#shade').onclick = () => $('#app').classList.remove('open');
+
+const share = () => navigator.share?.({ title: 'Meu UNICEPLAC', url: location.href }).catch(() => {});
+$('#shareApp').onclick = $('.share').onclick = share;
+
+// 12 tracos com opacidade crescente, girando em passos = spinner do iOS
+$('.spin').innerHTML = Array.from({ length: 12 }, (_, i) => `<path d="M0 -11V-21" transform="rotate(${i * 30})" opacity="${(i + 1) / 12}"/>`).join('');
+
+const msg = $('article');
+function filter() {
+  const f = $('[data-f].on').dataset.f, read = msg.dataset.read === '1';
+  msg.hidden = (f === 'read' && !read) || (f === 'unread' && read)
+    || !msg.textContent.toLowerCase().includes($('#q').value.toLowerCase());
+}
+$$('[data-f]').forEach(b => b.onclick = () => { $$('[data-f]').forEach(x => x.classList.toggle('on', x === b)); filter(); });
+$('.read').onclick = e => { const r = msg.dataset.read !== '1'; msg.dataset.read = r ? '1' : ''; e.target.textContent = r ? 'drafts' : 'mail'; filter(); };
+$('.like').onclick = e => e.target.classList.toggle('liked');
+$('#lupa').onclick = () => { const q = $('#q'), open = q.style.display !== 'block'; q.style.display = open ? 'block' : 'none'; q.value = ''; if (open) q.focus(); filter(); };
+$('#q').oninput = filter;
+
+navigator.serviceWorker?.register('sw.js');
+</script>
+</body>
+</html>
