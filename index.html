@@ -184,7 +184,9 @@ aside > img { display: block; width: 68%; min-width: 200px; margin: 36px auto 0;
 
     <section id="soon">
       <h1 class="title"></h1>
-      <div class="area empty">Em breve</div>
+      <div class="area empty">
+        <svg class="spin" viewBox="-25 -25 50 50" role="status" aria-label="Carregando"></svg>
+      </div>
     </section>
   </main>
 
@@ -234,7 +236,8 @@ const share = () => navigator.share?.({ title: 'Meu UNICEPLAC', url: location.hr
 $('#shareApp').onclick = $('.share').onclick = share;
 
 // 12 tracos com opacidade crescente, girando em passos = spinner do iOS
-$('.spin').innerHTML = Array.from({ length: 12 }, (_, i) => `<path d="M0 -11V-21" transform="rotate(${i * 30})" opacity="${(i + 1) / 12}"/>`).join('');
+const tracos = Array.from({ length: 12 }, (_, i) => `<path d="M0 -11V-21" transform="rotate(${i * 30})" opacity="${(i + 1) / 12}"/>`).join('');
+$$('.spin').forEach(s => s.innerHTML = tracos);
 
 const msg = $('article');
 function filter() {
